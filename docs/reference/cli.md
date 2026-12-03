@@ -12,28 +12,28 @@ The native SDL3 application uses relative helper paths and should be launched fr
 ## Data acquisition
 
 ```bash
-python3 bin/fetch.py [--ground-only] < aoi.wkt
+python3 bin/fetch.py < aoi.wkt
 ```
 
-`--ground-only` writes terrain without downloading clutter or footprints.
+The current merged script has no command-line flags. It reads the AOI WKT from standard input.
 
 ## Preprocessing
 
 ```bash
-./bin/preproc <lpc.laz> <buildings.wkt> <ground.tif>
+./bin/preproc <lpc.laz> <buildings.wkt> <ground.tif> [--error-matrix [output.tif]]
 ```
 
-Outputs are written to the current directory.
+Outputs are written to the current directory. `--error-matrix` adds a 1 m roof/tree elevation-error GeoTIFF; its default name is `error-matrix.tif`.
 
 ## Propagation
 
 ```bash
 OMP_NUM_THREADS=8 ./bin/prop \
   <topology.csv> <antenna.pat> <aoi.wkt> \
-  <buildings.csv> <trees.csv> <ground.tif>
+  <buildings.csv> <trees.csv> <ground.tif> [error-matrix.tif]
 ```
 
-`heatmap.csv` and `comparison.csv` are written to the current directory. The current model selection is compiled into `prop/prop.c`; there is no model-selection command-line flag.
+`heatmap.csv` and `comparison.csv` are written to the current directory. The optional last input supplies elevation-error values along the chosen path. The current model selection is compiled into `prop/prop.c`; there is no model-selection command-line flag. The CSV writer on current `master` needs repair before a fresh training-data run (see the [meeting update](../meeting-update-2026-12-03.md)).
 
 ## KMZ generation
 

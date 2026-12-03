@@ -2,7 +2,7 @@
 
 **Goal:** Download the terrain, LiDAR, and building data for the area you planned in [Step 1](gui.md). You need `aoi.wkt`, network access, and the [acquisition dependencies](../reference/python_deps.md).
 
-`fetch.py` reads an EPSG:4326 AOI WKT from standard input, obtains building footprints, locates intersecting USGS 3DEP Entwine datasets, and invokes the Homebrew PDAL executable to create terrain and point-cloud inputs.
+`fetch.py` reads an EPSG:4326 AOI WKT from standard input, obtains building footprints, locates intersecting USGS 3DEP Entwine datasets, and uses the Python `pdal` package to create terrain and point-cloud inputs.
 
 ## Full acquisition
 
@@ -22,23 +22,16 @@ The active filters for `lpc.laz` retain points matching:
 Classification != 2 && Classification != 7 && Classification != 18 && HeightAboveGround >= 2
 ```
 
-## Terrain-only mode
-
-```bash
-python3 bin/fetch.py --ground-only < aoi.wkt
-```
-
-This mode skips footprint geometry retrieval and `lpc.laz`. It still reads the footprint catalog in the current implementation, then streams classification 2 points directly from EPT into `ground.tif`. Use it for terrain-only experiments; the full preprocessing step requires the full acquisition outputs.
-
 ## Implementation details
 
-- EPT project URLs are normalized to HTTPS and the current `s3.us-west-2.amazonaws.com` endpoint.
+- The script reads EPT project URLs from the USGS project-boundary catalog.
 - The AOI is projected to EPSG:3857 before clipping.
-- PDAL is currently invoked as `/opt/homebrew/bin/pdal pipeline --stdin`; adjust that path on non-Homebrew systems.
-- `gdal_fillnodata ground.tif ground.tif` fills raster gaps in place.
+- `pdal.Pipeline` executes the point-cloud and raster pipelines through the Python bindings.
+- `gdal_fillnodata` writes a temporary `ground-filled.tif`, which then replaces `ground.tif`.
+- The current `master` script has no `--ground-only` option. Ground-only extraction is work on other branches, not this entry point.
 
 !!! warning
-    The script requires network access to OpenStreetMap, Microsoft building footprints, and the USGS 3DEP catalog and EPT endpoints.
+    The script requires network access to OpenStreetMap, Microsoft building footprints, and the USGS 3DEP catalog and EPT endpoints. The current final PDAL filter writes back to `lpc.laz` while reading it; see the proposed [`fix/pdal-filter-overwrite`](https://github.com/WN4SS/gprop/tree/fix/pdal-filter-overwrite) repair before relying on a fresh acquisition.
 
 ## Check before continuing
 

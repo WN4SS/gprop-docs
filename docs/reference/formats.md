@@ -1,6 +1,6 @@
 # File Formats
 
-All CSV files below are headerless unless stated otherwise.
+Check each producer and consumer for header handling. In particular, the current `master` version of the heatmap CSV writer is inconsistent; see below.
 
 ## `aoi.wkt`
 
@@ -63,14 +63,17 @@ One vegetation cluster per line:
 
 ## `heatmap.csv`
 
-One sample per line in EPSG:3857:
+The merged propagation source intends one sample per receiver location in EPSG:3857. Its declared header begins:
 
 ```text
-x,y,rss_dbm
--8771523.691700,5309832.084700,-86.520000
+x,y,rss,building_distance,foliage_distance,free_space_distance,vertical_angular_separation,average_dt_error,maximum_dt_error
 ```
 
-There is no literal header row. Samples are spaced 5 m apart and only points strictly inside the AOI are emitted.
+The code also calculates vertical and horizontal Fresnel parameters, first/last/dominant diffraction-edge details, and building/foliage edge counts. **The current `master` CSV writer is malformed and its declared nine-field header does not cover its intended longer rows.** Fix the writer, then verify the full header against the row field count before using the data for training. The first three columns remain projected X, projected Y, and predicted RSS. Samples are spaced 5 m apart and only points inside the AOI are emitted.
+
+## `error-matrix.tif`
+
+Optional single-band GeoTIFF from `preproc --error-matrix`. A populated 1 m cell stores the mean absolute elevation difference in metres between modeled roof/tree surfaces and their LiDAR input points. Empty cells are NoData (`-9999`), not zero-error observations. Ground-class points are not included in this `master` output.
 
 ## `drive_test.csv` and `comparison.csv`
 

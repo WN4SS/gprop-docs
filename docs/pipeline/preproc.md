@@ -8,6 +8,12 @@
 
 ```bash
 ./bin/preproc lpc.laz buildings.wkt ground.tif
+
+# Optional digital-twin accuracy raster (default name: error-matrix.tif)
+./bin/preproc lpc.laz buildings.wkt ground.tif --error-matrix
+
+# Optional explicit output name
+./bin/preproc lpc.laz buildings.wkt ground.tif --error-matrix broome-error.tif
 ```
 
 | Position | Input | Description |
@@ -20,13 +26,13 @@
 
 1. Read LAZ points through the PDAL bridge.
 2. Load footprint geometries and the terrain raster.
-3. Insert building footprints into a GEOS STRtree.
-4. Query the tree for each point and assign it to the first containing footprint; unassigned points become vegetation candidates.
+3. Test each point against prepared GEOS building footprints and assign it to the first containing footprint; unassigned points become vegetation candidates.
 5. Segment each building with RANSAC, refine planes with PCA, merge coincident facets, and prune outliers.
-6. Cluster vegetation with a spatial hash whose cell width matches the 0.6 m neighbor radius.
+6. Cluster vegetation with KD-tree neighbor searches using the 0.6 m distance threshold.
 7. Write CSV geometry and the classified point cloud. PLY utilities exist in the source, but the current entry point does not call them.
+8. If requested, compare modeled roof/tree elevations with their input LiDAR points and write mean absolute error per 1 m raster cell.
 
-The STRtree and spatial-grid clustering replace full scans that became prohibitively slow on large AOIs. Tree-clustering progress is printed while processing.
+The current footprint-assignment loop tests buildings in sequence for each point, so large AOIs can be slow. Tree-clustering progress is printed while processing.
 
 ## Outputs
 
@@ -35,6 +41,9 @@ The STRtree and spatial-grid clustering replace full scans that became prohibiti
 | `buildings.csv` | Quoted WKT roof footprint plus plane coefficients `a,b,c,d` |
 | `trees.csv` | Quoted WKT crown footprint plus maximum elevation |
 | `out.laz` | Point cloud with segmentation classifications |
+| `error-matrix.tif` (optional) | GeoTIFF of mean absolute roof/tree elevation error in metres; cells with no accepted modeled point are NoData |
+
+The error raster does not yet measure ground accuracy in `master`: `fetch.py` removes class 2 ground points from `lpc.laz` before preprocessing.
 
 ## Key parameters
 

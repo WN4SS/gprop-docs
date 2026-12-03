@@ -1,4 +1,7 @@
-# Batch coverage
+# Batch coverage (historical local workflow)
+
+!!! warning "Not in current merged source"
+    The batch scripts described below are not tracked in the latest fetched `WN4SS/gprop` `master` commit (`60cf87b`). This page records an earlier local workflow and should not be used as the current run procedure. Use the [step-by-step guide](../index.md) and record the exact commit used for meeting results.
 
 Run preliminary coverage across the deployment folders after you understand the [single-area simulation](prop.md).
 

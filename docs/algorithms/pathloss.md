@@ -4,15 +4,19 @@ The propagation engine implements three base models. Model choice is currently m
 
 ## Current active model
 
-The default heatmap uses log-distance loss with `n = 5`:
-
-$$L = L_{FSPL}(1\,m) + 10n\log_{10}(d)$$
+The latest merged heatmap selects free-space loss and calculates diffraction loss.
 
 The active link budget is:
 
-$$RSS = P_{tx} - L_{log-distance} + G_{directional}$$
+$$RSS = P_{tx} - L_{FSPL} - L_{diffraction} + G_{directional}$$
 
-Diffraction is set to zero in this path. The strongest sector value is retained for each receiver cell.
+The strongest sector value is retained for each receiver cell. The current CSV writer defect described in the [meeting update](../meeting-update-2026-12-03.md) must be repaired before new output is generated.
+
+## Log-distance model
+
+The engine also implements log-distance loss with exponent `n`:
+
+$$L = L_{FSPL}(1\,m) + 10n\log_{10}(d)$$
 
 ## Free-space path loss
 
@@ -24,7 +28,7 @@ Distance is three-dimensional in metres and frequency is in hertz.
 
 $$L = 10\alpha\log_{10}(d) + \beta + 10\log_{10}\left(\frac{f}{1\,GHz}\right)$$
 
-FSPL and alpha-beta are implemented and tested but are not selected by the current default heatmap loop.
+Log-distance and alpha-beta are available in code but are not selected by the latest merged coverage loop.
 
 ## Directional antenna gain
 

@@ -11,7 +11,7 @@ cd bin
 
 ## Fetch fails before downloading LiDAR
 
-Check network access, a valid longitude/latitude AOI, and the PDAL executable at `/opt/homebrew/bin/pdal`. The current fetcher already normalizes the old S3 endpoint. See [download data](../pipeline/fetch.md).
+Check network access, a valid longitude/latitude AOI, Python `pdal` with EPT support, and `gdal_fillnodata`. The current `master` fetcher also writes a filtered LAZ over the LAZ it is reading; the proposed [`fix/pdal-filter-overwrite`](https://github.com/WN4SS/gprop/tree/fix/pdal-filter-overwrite) branch addresses that problem. See [download data](../pipeline/fetch.md).
 
 ## Propagation writes a heatmap but fails afterward
 
@@ -19,7 +19,7 @@ The current `main` also runs drive-test comparison and expects `drive_test.csv` 
 
 ## The first CSV row is missing or fields are misread
 
-Both the current heatmap exporter and propagation topology reader expect **no header row**. Review the [file formats](formats.md) and use longitude/latitude for topology, projected X/Y for heatmap data.
+The propagation topology reader expects **no header row**, while the current Pandas heatmap exporter expects one. The `master` heatmap writer itself has a field-count/formatting defect; repair it before using new output. Review the [file formats](formats.md) and use longitude/latitude for topology, projected X/Y for heatmap data.
 
 ## The map preview cannot find files
 
@@ -31,4 +31,4 @@ The native GUI requires SDL3, SDL3_image, SDL3_ttf, and libcurl. The current mac
 
 ## Changing the antenna pattern did not enable diffraction
 
-Model selection is in `prop/prop.c`. The current heatmap loop uses log-distance loss with `n = 5` and zero diffraction loss. There is no CLI model switch. See [path-loss models](../algorithms/pathloss.md).
+Model selection is in `prop/prop.c`. The latest merged heatmap loop selects free-space loss and calculates diffraction. There is no CLI model switch. See [path-loss models](../algorithms/pathloss.md).

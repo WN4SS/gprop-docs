@@ -15,6 +15,10 @@ touch drive_test.csv
 ```bash
 OMP_NUM_THREADS=8 ./bin/prop \
   topology.csv antenna.pat aoi.wkt buildings.csv trees.csv ground.tif
+
+# Optional: also sample the digital-twin elevation-error raster along paths
+OMP_NUM_THREADS=8 ./bin/prop \
+  topology.csv antenna.pat aoi.wkt buildings.csv trees.csv ground.tif error-matrix.tif
 ```
 
 | Position | Input |
@@ -25,14 +29,16 @@ OMP_NUM_THREADS=8 ./bin/prop \
 | 4 | `buildings.csv` |
 | 5 | `trees.csv` |
 | 6 | `ground.tif` |
+| 7 (optional) | Digital-twin elevation-error GeoTIFF from `preproc --error-matrix` |
 
 ## Active heatmap model
 
-The current `gen_heatmap` path uses:
+The latest merged `gen_heatmap` path selects:
 
 ```text
 RSS = transmit power
-      - log-distance path loss (n = 5)
+      - free-space path loss
+      - diffraction loss
       + directional antenna gain
 ```
 
@@ -40,10 +46,12 @@ RSS = transmit power
 - Receiver height: ground elevation + 2 m
 - Transmitter height: configured height + local surface elevation
 - Result per cell: maximum RSS across all sectors
-- Diffraction loss: explicitly set to zero in the active loop
+- Diffraction loss: calculated for each transmitter-to-receiver path
 - Reflection heatmap: implemented but its call is commented out
 
-This configuration is intended for the current preliminary AOI coverage runs. The repository still contains FSPL, alpha-beta, knife-edge diffraction, terrain profiles, and up-to-three-bounce reflection code for future or experimental use.
+For the strongest transmitter at each receiver, the code also extracts path distances, vertical angle, Fresnel/edge information, and optional mean/maximum error-matrix values. These are input parameters for later model training, not additional terms in the RSS equation.
+
+The repository also contains log-distance, alpha-beta, and reflection implementations, but the current coverage call selects the free-space model and diffraction.
 
 ## AOI and terrain handling
 
@@ -53,16 +61,19 @@ The entire GEOS geometry is projected from EPSG:4326 to EPSG:3857, preserving ev
 
 | File | Description |
 |---|---|
-| `heatmap.csv` | Headerless `x,y,rss` samples in EPSG:3857 |
+| `heatmap.csv` | Intended to include a header and per-cell RSS plus extracted path parameters in EPSG:3857 |
 | `comparison.csv` | Absolute difference against `drive_test.csv`, when that file supplies samples |
 
 `heatmap.csv` is always written to the current working directory. The executable currently also calls the drive-test comparison path, so provide an empty or valid `drive_test.csv` in the working directory.
 
-The comparison routine uses FSPL plus diffraction, while the active coverage grid uses log-distance loss without diffraction. Do not interpret `comparison.csv` as validation of the active coverage configuration.
+The comparison routine is a separate drive-test path. Its error values should not be interpreted as a full validation of the coverage grid without checking that the model settings and measurements match.
+
+!!! warning "CSV writer on current master"
+    The current `prop/prop.c` writer has malformed `fprintf` arguments and a header that does not match the intended full parameter row. Repair and rebuild it before generating new training CSVs. The [December 3 update](../meeting-update-2026-12-03.md) tracks this limitation.
 
 ## Check before continuing
 
-Confirm `heatmap.csv` contains numeric `x,y,rss` rows without a header. Keep `topology.csv` available for the antenna arrows in the next step.
+After the writer is repaired, confirm the header and every data row have the same field count. Keep `topology.csv` available for the antenna arrows in the next step.
 
 <div class="step-links" markdown>
 [← Build the digital twin](preproc.md)

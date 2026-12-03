@@ -2,7 +2,7 @@
 
 **Goal:** Turn the results from [Step 4](prop.md) into a KMZ for Google Earth. You need `heatmap.csv`, `topology.csv`, and the [export dependencies](../reference/python_deps.md).
 
-`bin/heatmap.py` converts the headerless propagation grid into a smoothed Google Earth overlay.
+`bin/heatmap.py` reads the first three columns of a propagation CSV into a smoothed Google Earth overlay. Its current Pandas reader expects a header row.
 
 ## Run
 
@@ -15,7 +15,7 @@ python3 bin/heatmap.py \
 
 ## Processing
 
-1. Read the first three headerless columns as projected X, Y, and RSS.
+1. Read the first three columns as projected X, Y, and RSS, using the CSV header row.
 2. Remove malformed and non-finite samples.
 3. Aggregate samples into a regular grid.
 4. Apply Gaussian smoothing and a minimum-support mask.
@@ -41,7 +41,7 @@ Temporary overlay and legend assets are built in `HeatmapN_tmp/` while the KMZ i
 
 | Argument | Default | Description |
 |---|---:|---|
-| `--csv` | `heatmap3.csv` | Headerless X/Y/RSS input |
+| `--csv` | `heatmap3.csv` | CSV with a header; first three columns are X/Y/RSS |
 | `--cell` | `0.8` | Grid cell size in metres |
 | `--sigma` | `5.0` | Gaussian blur in grid cells |
 | `--alpha` | `0.60` | Visible overlay opacity |

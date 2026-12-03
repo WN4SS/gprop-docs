@@ -13,6 +13,7 @@ flowchart TD
     L --> P[preproc]
     W --> P
     D --> P
+    P -. optional .-> EM[error-matrix.tif]
     P --> B[buildings.csv]
     P --> R[trees.csv]
     A --> S[prop]
@@ -20,6 +21,7 @@ flowchart TD
     B --> S
     R --> S
     D --> S
+    EM -. optional .-> S
     PAT[antenna.pat] --> S
     S --> H[heatmap.csv]
     H --> V[heatmap.py]
@@ -32,20 +34,20 @@ flowchart TD
 | Stage | Component | Current behavior |
 |---|---|---|
 | Plan | `bin/gprop` | Native SDL3 map, AOI drawing, sector placement, twin selection, simulation launch |
-| Acquire | `bin/fetch.py` | OSM footprints plus USGS 3DEP EPT LiDAR; supports full and `--ground-only` modes |
-| Preprocess | `bin/preproc` | Uses a GEOS spatial index for footprint assignment, RANSAC roof segmentation, and spatial-grid vegetation clustering |
-| Propagate | `bin/prop` | Loads terrain and clutter, supports Polygon/MultiPolygon AOIs, and writes a 5 m best-server RSS grid |
-| Visualize | `bin/heatmap.py` | Smooths headerless RSS samples and writes an auto-numbered KMZ; can also render a labeled street-map preview |
+| Acquire | `bin/fetch.py` | OSM/Microsoft footprints plus USGS 3DEP EPT LiDAR through Python PDAL; no `--ground-only` flag in current `master` |
+| Preprocess | `bin/preproc` | Assigns points to building footprints, segments roofs, clusters trees, and can optionally write a 1 m elevation-error GeoTIFF |
+| Propagate | `bin/prop` | Selects free-space loss plus diffraction, extracts path parameters, and accepts an optional error raster; current `master` has a CSV writer defect |
+| Visualize | `bin/heatmap.py` | Reads the first three columns from a headered RSS CSV and writes an auto-numbered KMZ |
 
 ## Two supported workflows
 
 ### Full digital-twin workflow
 
-Fetch LiDAR and buildings, preprocess roof and tree geometry, and run `prop` with the resulting clutter files. This is the path required when re-enabling diffraction or reflection.
+Fetch LiDAR and buildings, preprocess roof and tree geometry, and run `prop` with the resulting clutter files. Diffraction is selected in the latest merged coverage path; the reflection heatmap call remains disabled. An optional error matrix adds digital-twin accuracy features.
 
 ### Preliminary deployment workflow
 
-`run_temporary_coverage.py` runs all directories under `deployments/` using analytic 65° or 33° patterns, empty clutter files, and a flat temporary ground raster. It keeps samples at or above −110 dBm, assigns them to the nearest site, buffers their convex hulls by 25 m, and writes updated deployment AOIs and JSON summaries. `generate_map_previews.py` creates site-level street-map PNGs.
+Some older local deployment scripts used analytic antenna patterns, empty clutter files, and a flat temporary ground raster. They are not a replacement for a run from the current merged propagation source. Record the code commit and inputs with every dataset; see the [meeting update](../meeting-update-2026-12-03.md).
 
 The repository currently contains eight deployment directories: Broome County, Canandaigua, Elmira/Chemung, Elmira Housing Authority, Fruitbelt, Geneva City Hall, Geneva Housing, and Webster.
 
