@@ -69,7 +69,7 @@ The entire GEOS geometry is projected from EPSG:4326 to EPSG:3857, preserving ev
 The comparison routine is a separate drive-test path. Its error values should not be interpreted as a full validation of the coverage grid without checking that the model settings and measurements match.
 
 !!! warning "CSV writer on current master"
-    The current `prop/prop.c` writer has malformed `fprintf` arguments and a header that does not match the intended full parameter row. Repair and rebuild it before generating new training CSVs. The [December 3 update](../meeting-update-2026-12-03.md) tracks this limitation.
+    The current `prop/prop.c` writer has malformed `fprintf` arguments and a header that does not match the intended full parameter row. Repair and rebuild it before generating new training CSVs. [Updates](../updates/current.md) tracks this limitation.
 
 ## Check before continuing
 

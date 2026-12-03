@@ -15,7 +15,7 @@ Build a digital twin of your area, simulate radio coverage, and export a map you
 
 ## Know what the current model calculates
 
-The latest merged source selects free-space path loss and diffraction for the coverage grid, with directional antenna gain, 5 m receiver spacing, and a receiver height of 2 m. The simulator also extracts path features and can sample a digital-twin error raster. The current `master` source has a formatting/argument error in the CSV writer that must be fixed before producing a new run; see the [December 3 meeting update](meeting-update-2026-12-03.md). Read [the propagation step](pipeline/prop.md) before interpreting results.
+The latest merged source selects free-space path loss and diffraction for the coverage grid, with directional antenna gain, 5 m receiver spacing, and a receiver height of 2 m. The simulator also extracts path features and can sample a digital-twin error raster. The current `master` source has a formatting/argument error in the CSV writer that must be fixed before producing a new run; see [Updates](updates/current.md). Read [the propagation step](pipeline/prop.md) before interpreting results.
 
 ## Find what you need
 
@@ -26,11 +26,11 @@ The latest merged source selects free-space path loss and diffraction for the co
 | Copy a command or look up an option | [CLI reference](reference/cli.md) |
 | Check an input file | [File formats](reference/formats.md) |
 | Fix an error | [Troubleshooting](reference/troubleshooting.md) |
-| See merged changes and work still in review | [December 3 meeting update](meeting-update-2026-12-03.md) |
+| See merged changes and work still in review | [Updates](updates/current.md) |
 | See project credits or contribute | [Contributors & contributing](contributing.md) |
 
 ## Navigate the guide
 
 Use the numbered sidebar on desktop or the menu button on mobile. Every step links to the next step at the bottom. Search is available in the header; try a command such as `--error-matrix` or a file such as `topology.csv`.
 
-These pages describe the latest merged simulator source. The meeting update distinguishes merged behavior from proposed branch changes.
+These pages describe the latest merged simulator source. The Updates section distinguishes merged behavior from proposed branch changes.

@@ -1,16 +1,16 @@
-# Meeting update — December 3, 2026
+# Repository updates
 
-This page separates changes in the latest fetched `WN4SS/gprop` **master** (`60cf87b`, November 10) from work still on separate branches. It records repository state, not a new simulation result.
+Updated December 3, 2026. This page separates changes in the latest fetched `WN4SS/gprop` **master** (`60cf87b`, November 10) from work still on separate branches. It records repository state, not a new simulation result.
 
 ## In `master`
 
 - **Digital-twin accuracy:** `preproc` can write a 1 m GeoTIFF error matrix for modeled roof and tree points with `--error-matrix [output.tif]`. Ground-class points are filtered from `lpc.laz`, so unmeasured ground remains NoData in this raster.
 - **Propagation inputs:** `prop` accepts an optional error-matrix GeoTIFF and calculates mean and maximum digital-twin error along the selected transmitter-to-receiver path. The propagation code also extracts building, foliage, and free-space distances; vertical angular separation; and diffraction edge information.
 - **Diffraction parameters:** the Group 2 first, last, and dominant edges, Fresnel values, and building/foliage edge counts were merged in PR #25.
-- **Heatmap CSV:** a header was added in the Alvi work merged in PR #23. The [file-format reference](reference/formats.md) lists the intended columns.
+- **Heatmap CSV:** a header was added in the Alvi work merged in PR #23. The [file-format reference](../reference/formats.md) lists the intended columns.
 
 !!! warning "Current build issue"
-    The `master` version of `prop/prop.c` contains a malformed `fprintf` argument list in the heatmap CSV writer. The documented columns describe the intended data, but a new simulation build or CSV export must be checked after that code is repaired. No fresh simulation was run to validate these meeting notes.
+    The `master` version of `prop/prop.c` contains a malformed `fprintf` argument list in the heatmap CSV writer. The documented columns describe the intended data, but a new simulation build or CSV export must be checked after that code is repaired. No fresh simulation was run for this update.
 
 ## On separate branches
 

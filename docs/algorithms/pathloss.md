@@ -10,7 +10,7 @@ The active link budget is:
 
 $$RSS = P_{tx} - L_{FSPL} - L_{diffraction} + G_{directional}$$
 
-The strongest sector value is retained for each receiver cell. The current CSV writer defect described in the [meeting update](../meeting-update-2026-12-03.md) must be repaired before new output is generated.
+The strongest sector value is retained for each receiver cell. The current CSV writer defect described in [Updates](../updates/current.md) must be repaired before new output is generated.
 
 ## Log-distance model
 

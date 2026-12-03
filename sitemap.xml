@@ -9,10 +9,6 @@
          <lastmod>2026-12-03</lastmod>
     </url>
     <url>
-         <loc>https://gprop-docs.vercel.app/meeting-update-2026-12-03/</loc>
-         <lastmod>2026-12-03</lastmod>
-    </url>
-    <url>
          <loc>https://gprop-docs.vercel.app/algorithms/diffraction/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
@@ -70,6 +66,10 @@
     </url>
     <url>
          <loc>https://gprop-docs.vercel.app/reference/troubleshooting/</loc>
+         <lastmod>2026-12-03</lastmod>
+    </url>
+    <url>
+         <loc>https://gprop-docs.vercel.app/updates/current/</loc>
          <lastmod>2026-12-03</lastmod>
     </url>
 </urlset>

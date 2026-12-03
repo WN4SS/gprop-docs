@@ -47,7 +47,7 @@ Fetch LiDAR and buildings, preprocess roof and tree geometry, and run `prop` wit
 
 ### Preliminary deployment workflow
 
-Some older local deployment scripts used analytic antenna patterns, empty clutter files, and a flat temporary ground raster. They are not a replacement for a run from the current merged propagation source. Record the code commit and inputs with every dataset; see the [meeting update](../meeting-update-2026-12-03.md).
+Some older local deployment scripts used analytic antenna patterns, empty clutter files, and a flat temporary ground raster. They are not a replacement for a run from the current merged propagation source. Record the code commit and inputs with every dataset; see [Updates](../updates/current.md).
 
 The repository currently contains eight deployment directories: Broome County, Canandaigua, Elmira/Chemung, Elmira Housing Authority, Fruitbelt, Geneva City Hall, Geneva Housing, and Webster.
 

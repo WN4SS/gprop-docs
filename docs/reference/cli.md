@@ -33,7 +33,7 @@ OMP_NUM_THREADS=8 ./bin/prop \
   <buildings.csv> <trees.csv> <ground.tif> [error-matrix.tif]
 ```
 
-`heatmap.csv` and `comparison.csv` are written to the current directory. The optional last input supplies elevation-error values along the chosen path. The current model selection is compiled into `prop/prop.c`; there is no model-selection command-line flag. The CSV writer on current `master` needs repair before a fresh training-data run (see the [meeting update](../meeting-update-2026-12-03.md)).
+`heatmap.csv` and `comparison.csv` are written to the current directory. The optional last input supplies elevation-error values along the chosen path. The current model selection is compiled into `prop/prop.c`; there is no model-selection command-line flag. The CSV writer on current `master` needs repair before a fresh training-data run (see [Updates](../updates/current.md)).
 
 ## KMZ generation
 
